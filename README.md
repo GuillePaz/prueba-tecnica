@@ -24,9 +24,9 @@ Los datos que se mostraran en el Inicio de la pantalla (cuando el usuario haya i
 
 ### Funcionamiento
 #### Inicio de Sesión y Registro
-La pantalla inicial es la de Iniciar sesión (/login) desde ahi se accede con las credenciales simples o con el boton de **Registrar** para ir a la pantalla de Registro (/register). 
+La pantalla inicial es la de Iniciar sesión (/login) desde ahi se accede con las credenciales simples. Con el boton de **Registrar** se dirige a la pantalla de Registro (/register). 
 
-Una vez el usuario se registre sera redireccionado de inmediato a la pantalla de Iniciar sesión. El registro es simple, no hay reglas para las contraseñas del minimo y máximo de caracteres, aun así, al comunicarse con el **Back-End** se comprueba la existencia de un **Nombre de usuario** o **Correo** ya existente en la base de datos.
+Una vez el usuario se registre sera redireccionado de regreso a la pantalla de Iniciar sesión. El registro es simple, no hay reglas para las contraseñas del minimo y máximo de caracteres, aun así, al comunicarse con el **Server** se comprueba la existencia de un **Nombre de usuario** o **Correo** ya existente en la base de datos.
 
 El registro solicita los siguientes datos:
 
@@ -39,9 +39,8 @@ El registro solicita los siguientes datos:
 * Contraseña
 * Confirmar Contraseña
 
-#### Usuario
-Cada usuario registrado que se almacena en la base de datos, tambien puede ser mostrado al detalle en una pantalla individual que se accede pulsando en cualquier usuario que aparece en la lista de la pantalla inicial.
-
+#### Usuarios
+Cada usuario registrado que se almacena en la base de datos y se muestran todos los usuarios en una tabla que esta en la pantalla principal (Es necesario tener iniciada la sesión para esta pantalla), al presionar en cualquier usuario de la lista, se redirige al cliente a otra pantalla donde se muestra mas ampliado los detalles.
 
 ## Server
 Maneja toda la logica que gestiona los inicios de sesión, registro y datos que se van a mostrar en cada pantalla. Este es el Back-end y esta hecho con:
@@ -59,7 +58,7 @@ Debido a que se trata de una muestra simple, no se encripto ningun dato de la ba
 
 ### Endpoints
 
-Todas las peticiones se hacen por **http://localhost**
+Todas las peticiones se hacen por **http://localhost:3000**
 
 | Objetivo | URL | Metodo |
 |----------|-----|--------|
