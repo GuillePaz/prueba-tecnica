@@ -40,7 +40,7 @@ El registro solicita los siguientes datos:
 * Confirmar Contraseña
 
 #### Usuarios
-Cada usuario registrado que se almacena en la base de datos y se muestran todos los usuarios en una tabla que esta en la pantalla principal (Es necesario tener iniciada la sesión para esta pantalla), al presionar en cualquier usuario de la lista, se redirige al cliente a otra pantalla donde se muestra mas ampliado los detalles.
+Cada usuario registrado se almacena en la base de datos y se muestran todos los usuarios en una tabla que esta en la pantalla principal (Es necesario tener iniciada la sesión para esta pantalla), al presionar en cualquier usuario de la lista, se redirige al cliente a otra pantalla donde se muestra mas ampliado los detalles.
 
 ## Server
 Maneja toda la logica que gestiona los inicios de sesión, registro y datos que se van a mostrar en cada pantalla. Este es el Back-end y esta hecho con:
