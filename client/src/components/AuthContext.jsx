@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router";
+import toast from 'react-hot-toast';
 
 const AuthContext = createContext(null);
 
@@ -52,6 +53,9 @@ const AuthProvider = ({ children }) => {
 
     //funcion para registrarse
     const register = async (data) => {
+
+
+    
         const response = await fetch("http://localhost:3000/register",
             {
                 method: 'POST',
@@ -62,7 +66,10 @@ const AuthProvider = ({ children }) => {
         const msg = JSON.parse(await response.text())
         const redirect = msg.redirect
 
-        alert(msg.text)
+        
+       await toast(msg.text, {
+        
+       })
 
         if (redirect !== "") {
 

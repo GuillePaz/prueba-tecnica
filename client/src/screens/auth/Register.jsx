@@ -1,11 +1,16 @@
-import { Box, Button, Container, Divider, TextField, Typography } from "@mui/material";
+import { Avatar, Box, Button, Container, Divider, TextField, Typography } from "@mui/material";
 import { styled } from '@mui/material/styles';
 import { useState } from "react";
 import { useAuth } from "../../components/AuthContext";
 import { useNavigate } from "react-router";
+import toast from "react-hot-toast";
 
 
-
+/**
+ * 
+ * creo un componente personalizado para el input de imagenes (Basado en el Material UI - solo copie y pegue)
+ * 
+ */
 const FileUpload = styled('input')({
     clip: 'rect(0 0 0 0)',
     clipPath: 'inset(50%)',
@@ -27,6 +32,18 @@ const Register = () => {
 
     const { register } = useAuth()
 
+
+    const [inputs, setInputs] = useState({
+        file: "",
+        name: "",
+        lastName: "",
+        email: "",
+        description: "",
+        username: "",
+        password: "",
+        cPassword: ""
+    })
+
     const [file, setFile] = useState('')
     const [name, setName] = useState('')
     const [lastName, setLastName] = useState('')
@@ -40,31 +57,29 @@ const Register = () => {
         navigate("/login")
     }
 
-    const submitHandle = (e) => {
+    const submitHandle = (e) => { //para el envio de datos
 
 
 
         e.preventDefault();
 
-        if (password != cPassword) {
-            alert("Las contraseñas deben ser iguales");
+        if (inputs.password != inputs.cPassword) {  //verifico que no sean iguales para mandar un toast
+            toast("Las contraseñas deben ser iguales")
             return;
         }
 
-        const formData = new FormData();
-        formData.append('file', file);
-        formData.append('name', name);
-        formData.append('lastName', lastName);
-        formData.append('email', email);
-        formData.append('description', description);
-        formData.append('username', username);
-        formData.append('password', password);
+        const formData = new FormData();     
 
-        register(formData)
+        Object.entries(inputs).forEach(([key, value]) => {  //añado los valores de inputs para enviarlos mas adelante
+            formData.append(key, value);
+        });
+
+
+         register(formData) //envio los datos
 
     }
 
-    console.log(file)
+
 
     return (
         <Container className="bg-white p-6 shadow rounded-2xl "  >
@@ -77,7 +92,7 @@ const Register = () => {
             >
                 <Typography variant="h4" >Registrarse</Typography>
                 <Typography variant='body2'>¿Ya tienes cuenta?
-                    <Button onClick={handleClick} variant='text' size='small' >Iniciar Sesion</Button>
+                    <Button onClick={handleClick} size='small' >Iniciar Sesion</Button>
                 </Typography>
             </Box>
             <form className='grid grid-cols-2 gap-3' onSubmit={submitHandle}>
@@ -88,17 +103,26 @@ const Register = () => {
                     tabIndex={-1}
                     sx={{ maxWidth: "100%" }}
                 >
+
+                    {<Avatar sx={{ width: 80, height: 80 }} alt="IMAGEN" src={inputs.file ? URL.createObjectURL(inputs.file) : "?"} />}
+
+
                     Subir Foto de Perfil
 
-                    <Typography variant="caption" className="text-gray-500 font-semibold">{file && file.name}</Typography>
+                    <Typography variant="caption" className="text-gray-500 font-semibold">{inputs.file ? inputs.file.name : "Elige un archivo compatible (PNG, JPG, BMP, etc...)"}</Typography>
                     <FileUpload type="file" accept="image/*" required
 
-                        onChange={(e) => { setFile(e.target.files[0]) }} />
+                        onChange={(e) => {
+                            setInputs(prev => ({ ...prev, file: e.target.files[0] }))
+
+
+                        }} />
+
 
                 </Button>
                 <TextField
-                    value={name}
-                    onInput={(e) => { setName(e.target.value) }}
+                    value={inputs.name}
+                    onInput={(e) => { setInputs(prev => ({ ...prev, name: e.target.value })) }}
                     label="Nombre"
                     size='small'
                     type="text"
@@ -107,8 +131,8 @@ const Register = () => {
                     required
                 />
                 <TextField
-                    value={lastName}
-                    onInput={(e) => { setLastName(e.target.value) }}
+                    value={inputs.lastName}
+                    onInput={(e) => { setInputs(prev => ({ ...prev, lastName: e.target.value })) }}
                     label="Apellido"
                     size='small'
                     type="text"
@@ -119,8 +143,8 @@ const Register = () => {
 
                 <TextField
                     className="col-span-2"
-                    value={email}
-                    onInput={(e) => { setEmail(e.target.value) }}
+                    value={inputs.email}
+                    onInput={(e) => { setInputs(prev => ({ ...prev, email: e.target.value })) }}
                     label="Correo"
                     size='small'
                     type="email"
@@ -132,8 +156,8 @@ const Register = () => {
                 <TextField
                     className="col-span-2"
 
-                    value={description}
-                    onInput={(e) => { setDescription(e.target.value) }}
+                    value={inputs.description}
+                    onInput={(e) => { setInputs(prev => ({ ...prev, description: e.target.value })) }}
                     label="Descripción"
                     size='small'
                     type="text"
@@ -146,8 +170,8 @@ const Register = () => {
 
                 <TextField
                     className="col-span-2"
-                    value={username}
-                    onInput={(e) => { setUsername(e.target.value) }}
+                    value={inputs.username}
+                    onInput={(e) => { setInputs(prev => ({ ...prev, username: e.target.value })) }}
                     label="Usuario"
                     size='small'
                     type="text"
@@ -156,8 +180,8 @@ const Register = () => {
                     required
                 />
                 <TextField
-                    value={password}
-                    onInput={(e) => { setPassword(e.target.value) }}
+                    value={inputs.password}
+                    onInput={(e) => { setInputs(prev => ({ ...prev, password: e.target.value })) }}
                     label="Contraseña"
                     size='small'
                     type="password"
@@ -166,8 +190,8 @@ const Register = () => {
                     required
                 />
                 <TextField
-                    value={cPassword}
-                    onInput={(e) => { setCPassword(e.target.value) }}
+                    value={inputs.cPassword}
+                    onInput={(e) => { setInputs(prev => ({ ...prev, cPassword: e.target.value })) }}
                     label="Confirmar Contraseña"
                     size='small'
                     type="password"

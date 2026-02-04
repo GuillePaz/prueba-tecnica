@@ -130,7 +130,7 @@ app.post("/login", (req, res) => {
     db.get(`SELECT name,lastName,username,description,password FROM users WHERE username = '${username}'`,
         (err, row) => {
 
-
+            bycry
             if (err) {
                 return res.send(JSON.stringify(msgResponse));
             }

@@ -7,11 +7,29 @@ import { useNavigate } from "react-router";
 
 const Dashboard = ()=>{
 
-    const { user,logout} = useAuth()
+
+/** Contexto de la autenticación
+ * 
+ *  user -> contiene los datos de la sesión actual
+ * 
+ *  logout -> funcion para salir de la sesión
+ * 
+ */
+
+    const { user,logout} = useAuth() 
+
     const [data,setData] = useState(null);
+
     const navigate = useNavigate()
 
-    const getAll = async ()=>{
+
+
+/**
+ * getAll() funcion para obtener todos los datos de la base de datos comunicandose con la api
+ * del servidor y al final establece esos datos en la variable de estado "data"
+ */
+
+    const getAll = async ()=>{  
 
         const response = await fetch("http://localhost:3000/users")
 
@@ -24,17 +42,17 @@ const Dashboard = ()=>{
 
     useEffect(()=>{
 
-        getAll();
+        getAll(); //Llamada de la funcion para obtener todos los datos
 
-    },[])
+    },[]) //se ejecuta una sola vez
 
-    const toUser = (id)=>{
+    const toUser = (id)=>{ //funcion para ir a la pagina individual de el usuario seleccionado en la tabla
         navigate(`user/${id}`)
     }
 
 
     
-
+/* muestra una tabla con todos los datos visibles de los usuarios y un boton de salida */
     return (
         <Container className="bg-white p-6 shadow rounded-2xl" >
         

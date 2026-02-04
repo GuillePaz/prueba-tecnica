@@ -35,7 +35,7 @@ const Login = () => {
             >
             <Typography  variant="h4" >Acceder</Typography>
             <Typography variant='body2'>¿Aun no tienes cuenta?
-                <Button onClick={handleClick} component="text" variant='text' size='small' >Registrate</Button>
+                <Button onClick={handleClick} size='small' >Registrate</Button>
             </Typography>
             </Box>
             <form className='grid grid-cols-1 gap-3' onSubmit={handleSubmit}>
